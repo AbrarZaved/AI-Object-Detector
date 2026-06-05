@@ -1,0 +1,15 @@
+services:
+
+  detector:
+    build: .
+
+    container_name: ai_detector
+
+    ports:
+      - "8050:8000"
+
+    restart: unless-stopped
+
+    volumes:
+      - ./app/uploads:/app/app/uploads
+      - ./app/static/outputs:/app/app/static/outputs

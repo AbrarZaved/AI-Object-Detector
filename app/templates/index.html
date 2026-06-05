@@ -1,43 +1,380 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>YOLO Object Detection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Object Detection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f5f7fb;
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+    font-weight:700;
+    color:#111827;
+}
+
+.header p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.controls{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.file-upload{
+    position:relative;
+}
+
+.file-upload input{
+    display:none;
+}
+
+.file-label{
+    background:#2563eb;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.detect-btn{
+    border:none;
+    background:#10b981;
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+}
+
+.detect-btn:hover{
+    opacity:.9;
+}
+
+.download-btn{
+    text-decoration:none;
+    background:#111827;
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    display:none;
+}
+
+.slider-container{
+    min-width:250px;
+}
+
+.slider-container label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.slider-value{
+    color:#2563eb;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+.preview-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.image-box{
+    background:#f9fafb;
+    border:2px dashed #d1d5db;
+    border-radius:16px;
+    min-height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.placeholder{
+    color:#9ca3af;
+    text-align:center;
+}
+
+.loader{
+    display:none;
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,.75);
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    font-weight:600;
+}
+
+.badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:white;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:600;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+@media(max-width:900px){
+    .preview-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-<h2>Upload Image</h2>
+<div class="container">
 
-<form id="uploadForm">
-    <input type="range" min="0.1" max="1.0" step="0.1">
-    <input type="file" name="file">
-    <button type="submit">Detect</button>
-</form>
-<a id="downloadBtn" download>
-    Download Result
-</a>
+    <div class="header">
+        <h1>AI Object Detection</h1>
+        
+    </div>
 
-<br>
+    <div class="card">
 
-<img id="result" width="600">
+        <form id="uploadForm">
+
+            <div class="controls">
+
+                <div class="file-upload">
+                    <label class="file-label" for="fileInput">
+                        Choose Image
+                    </label>
+                    <input
+                        id="fileInput"
+                        type="file"
+                        name="file"
+                        accept="image/*"
+                        required
+                    >
+                </div>
+
+                <div class="slider-container">
+                    <label>
+                        Confidence:
+                        <span id="scoreValue" class="slider-value">
+                            0.5
+                        </span>
+                    </label>
+
+                    <input
+                        id="confidence"
+                        name="confidence"
+                        type="range"
+                        min="0.1"
+                        max="1.0"
+                        step="0.1"
+                        value="0.5"
+                    >
+                </div>
+
+                <button class="detect-btn" type="submit">
+                    Detect Objects
+                </button>
+
+                <a
+                    id="downloadBtn"
+                    class="download-btn"
+                    download
+                >
+                    Download Result
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="preview-grid">
+
+            <div class="image-box">
+
+                <div class="badge">
+                    Original Image
+                </div>
+
+                <div id="originalPlaceholder" class="placeholder">
+                    Upload an image
+                </div>
+
+                <img id="originalImage" style="display:none;">
+
+            </div>
+
+            <div class="image-box">
+
+                <div class="badge">
+                    Detection Result
+                </div>
+
+                <div id="resultPlaceholder" class="placeholder">
+                    Detection result will appear here
+                </div>
+
+                <div id="loader" class="loader">
+                    Detecting...
+                </div>
+
+                <img id="resultImage" style="display:none;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 <script>
+
+const fileInput = document.getElementById("fileInput");
+const originalImage = document.getElementById("originalImage");
+const originalPlaceholder = document.getElementById("originalPlaceholder");
+
+const confidenceSlider = document.getElementById("confidence");
+const scoreValue = document.getElementById("scoreValue");
+
+const loader = document.getElementById("loader");
+
+const resultImage = document.getElementById("resultImage");
+const resultPlaceholder = document.getElementById("resultPlaceholder");
+
+const downloadBtn = document.getElementById("downloadBtn");
+
+scoreValue.innerText = confidenceSlider.value;
+
+confidenceSlider.addEventListener("input", () => {
+    scoreValue.innerText = confidenceSlider.value;
+});
+
+fileInput.addEventListener("change", e => {
+
+    const file = e.target.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(event){
+
+        originalImage.src = event.target.result;
+        originalImage.style.display = "block";
+
+        originalPlaceholder.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+});
+
 document.getElementById("uploadForm")
 .addEventListener("submit", async function(e){
 
     e.preventDefault();
 
-    const formData = new FormData(this);
+    const file = fileInput.files[0];
 
-    const response = await fetch("/detect",{
-        method:"POST",
-        body:formData
-    });
+    if(!file){
+        alert("Please select an image.");
+        return;
+    }
 
-    const data = await response.json();
+    loader.style.display = "flex";
 
-    document.getElementById("result").src =
-        "/" + data.image + "?t=" + Date.now();
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append(
+        "confidence",
+        confidenceSlider.value
+    );
+
+    try{
+
+        const response = await fetch("/detect",{
+            method:"POST",
+            body:formData
+        });
+
+        const data = await response.json();
+
+        resultImage.src =
+            "/" + data.image + "?v=" + Date.now();
+
+        resultImage.onload = () => {
+            loader.style.display = "none";
+        };
+
+        resultImage.style.display = "block";
+        resultPlaceholder.style.display = "none";
+
+        downloadBtn.style.display = "inline-block";
+        downloadBtn.href = "/" + data.image;
+
+    }
+    catch(error){
+
+        loader.style.display = "none";
+        alert("Detection failed.");
+
+    }
+
 });
+
 </script>
 
 </body>

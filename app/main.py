@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, Request
+from fastapi import FastAPI, Form, UploadFile, File, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -21,15 +21,19 @@ async def home(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
 
+
 @app.post("/detect")
-async def detect_objects(file: UploadFile = File(...)):
+async def detect_objects(
+    file: UploadFile = File(...),
+    confidence: float = Form(0.5)
+):
 
     upload_path = f"app/uploads/{file.filename}"
 
     with open(upload_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    result_image = detect(upload_path)
+    result_image = detect(upload_path, confidence)
 
     return {
         "success": True,

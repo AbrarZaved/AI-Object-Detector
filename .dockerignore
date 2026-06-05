@@ -1,0 +1,13 @@
+venv
+__pycache__
+*.pyc
+.git
+.gitignore
+
+app/uploads/*
+app/static/outputs/*
+
+.idea
+.vscode
+
+.env
