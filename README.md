@@ -2,7 +2,7 @@
 
 An AI-powered web application built with **FastAPI** and **YOLOv8n** that allows users to upload images, adjust detection confidence thresholds, and visualize detected objects with bounding boxes and labels.
 
-🔗 **Live Demo:** [https://your-live-url.com](https://your-live-url.com)
+🔗 **Live Demo:** [http://187.124.30.57:8050/](http://187.124.30.57:8050/)
 
 ---
 
@@ -399,21 +399,25 @@ Solution:
 
 ### Upload Interface
 
-_Add screenshot here_
+![Upload Interface](https://i.ibb.co.com/TxJy4kc3/Screenshot-from-2026-06-05-11-24-08.png)
 
 ### Detection Results
 
-_Add screenshot here_
+![Detection Results 1](https://i.ibb.co.com/XrMz4ymQ/Screenshot-from-2026-06-05-11-24-16.png)
+
+![Detection Results 2](https://i.ibb.co.com/FkQh2r17/Screenshot-from-2026-06-05-11-24-24.png)
 
 ### Docker Deployment
 
-_Add screenshot here_
+![Docker Deployment 1](https://i.ibb.co.com/LhpzHcTQ/Screenshot-from-2026-06-05-11-38-57.png)
+
+![Docker Deployment 2](https://i.ibb.co.com/WhHKgtW/Screenshot-from-2026-06-05-11-50-59.png)
 
 ---
 
 ## Author
 
-**Abrar Zaved Sorafi**
+**Abrar Javed Sorafi**
 
 Backend Developer | Python | FastAPI | Django | Computer Vision
 
