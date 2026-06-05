@@ -3,7 +3,10 @@ from ultralytics import YOLO
 model = YOLO("yolov8n.pt")
 
 def detect(image_path):
-    results = model(image_path)
+    results = model(
+    image_path,
+    conf=0.4
+)
 
     output_path = f"app/static/outputs/result.jpg"
 
