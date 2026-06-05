@@ -2,7 +2,7 @@
 
 An AI-powered web application built with **FastAPI** and **YOLOv8n** that allows users to upload images, adjust detection confidence thresholds, and visualize detected objects with bounding boxes and labels.
 
-🔗 **Live Demo:** [http://187.124.30.57:8050/](http://187.124.30.57:8050/)
+🔗 **Live Demo:** [AI-Object-Detector](https://dart-identify-unkempt.ngrok-free.dev/)
 
 ---
 
